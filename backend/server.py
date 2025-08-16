@@ -304,12 +304,12 @@ async def grade_submission(submission_id: str, grade_data: GradeCreate, current_
 @api_router.get("/dashboard/stats")
 async def get_dashboard_stats(current_user: User = Depends(get_current_user)):
     if current_user.role == "student":
-        enrolled_courses = await db.courses.find({"students": current_user.id}).count_documents({})
-        submissions = await db.submissions.find({"student_id": current_user.id}).count_documents({})
-        graded_submissions = await db.submissions.find({
+        enrolled_courses = await db.courses.count_documents({"students": current_user.id})
+        submissions = await db.submissions.count_documents({"student_id": current_user.id})
+        graded_submissions = await db.submissions.count_documents({
             "student_id": current_user.id,
             "score": {"$ne": None}
-        }).count_documents({})
+        })
         
         return {
             "enrolled_courses": enrolled_courses,
