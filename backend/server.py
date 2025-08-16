@@ -319,8 +319,8 @@ async def get_dashboard_stats(current_user: User = Depends(get_current_user)):
         }
     
     elif current_user.role == "teacher":
-        courses = await db.courses.find({"teacher_id": current_user.id}).count_documents({})
-        assignments = await db.assignments.find({"teacher_id": current_user.id}).count_documents({})
+        courses = await db.courses.count_documents({"teacher_id": current_user.id})
+        assignments = await db.assignments.count_documents({"teacher_id": current_user.id})
         teacher_assignments = await db.assignments.find({"teacher_id": current_user.id}).to_list(1000)
         assignment_ids = [assignment["id"] for assignment in teacher_assignments]
         submissions = await db.submissions.find({"assignment_id": {"$in": assignment_ids}}).count_documents({})
