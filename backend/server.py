@@ -329,10 +329,10 @@ async def get_dashboard_stats(current_user: User = Depends(get_current_user)):
             "total_courses": courses,
             "total_assignments": assignments,
             "total_submissions": submissions,
-            "pending_grades": await db.submissions.find({
+            "pending_grades": await db.submissions.count_documents({
                 "assignment_id": {"$in": assignment_ids},
                 "score": None
-            }).count_documents({})
+            })
         }
     
     else:  # admin
